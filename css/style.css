@@ -1,0 +1,613 @@
+/* ==========================================================================
+   CSS Reset
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Variables — Premium Dark Soft Claymorphism
+   ========================================================================== */
+:root {
+    /* Backgrounds & Surfaces */
+    --color-bg: #1e2d34; /* Slightly darker than surface for contrast */
+    --color-surface: #22333b; /* Requested background color */
+    --color-surface-hover: #273a43;
+
+    /* Claymorphism Shadows */
+    /* Outer shadow for raised elements (cards, buttons) */
+    --clay-shadow-outer: 
+        -4px -4px 10px #2b404a, /* Top-left highlight */
+        4px 4px 10px #0a0908;  /* Bottom-right shadow (requested secondary) */
+    
+    /* Subtle outer shadow for smaller elements or less elevation */
+    --clay-shadow-sm: 
+        -2px -2px 5px #2b404a,
+        2px 2px 5px #0a0908;
+
+    /* Inset shadow for pressed/active elements or inputs */
+    --clay-shadow-inset: 
+        inset -4px -4px 8px #2b404a,
+        inset 4px 4px 8px #0a0908;
+
+    /* Subtle inset for smaller inputs */
+    --clay-shadow-inset-sm: 
+        inset -2px -2px 4px #2b404a,
+        inset 2px 2px 4px #0a0908;
+
+    /* Accents */
+    --color-primary: #c6ac8f; /* Requested secondary (Tan) */
+    --color-primary-hover: #b59b7d;
+    --color-secondary: #5e503f; /* Requested secondary (Dark Brown) */
+    --color-danger: #ef4444;
+
+    /* Text */
+    --color-text-main: #eae0d5; /* Requested text color */
+    --color-text-muted: rgba(234, 224, 213, 0.6);
+    --color-text-inverse: #0a0908; /* Dark text for light primary buttons */
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Typography */
+    --font-family-base: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.8125rem;
+    --font-size-base: 0.9375rem;
+    --font-size-lg: 1.125rem;
+
+    /* Misc */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-lg: 1rem;      /* More rounded for clay feel */
+    --radius-md: 0.75rem;
+    --radius-sm: 0.5rem;
+}
+
+/* ==========================================================================
+   Private Mode Override
+   ========================================================================== */
+body.is-private {
+    /* Custom Plum & Beige Palette for Private Vault */
+    --color-bg: #281e29; /* Slightly darker than surface */
+    --color-surface: #2d232e; /* Requested background */
+    --color-surface-hover: #362a37;
+    
+    --color-primary: #e0ddcf; /* Light beige accent */
+    --color-primary-hover: #d1cdbd;
+    
+    --color-text-main: #f1f0ea; /* Requested text */
+    --color-text-muted: rgba(241, 240, 234, 0.6);
+    --color-text-inverse: #2d232e; /* Dark text for light buttons */
+
+    /* Custom Private Clay Shadows */
+    --clay-shadow-outer: 
+        -4px -4px 10px #392c3a,
+        4px 4px 10px #1a141b;
+    
+    --clay-shadow-sm: 
+        -2px -2px 5px #392c3a,
+        2px 2px 5px #1a141b;
+
+    --clay-shadow-inset: 
+        inset -4px -4px 8px #392c3a,
+        inset 4px 4px 8px #1a141b;
+
+    --clay-shadow-inset-sm: 
+        inset -2px -2px 4px #392c3a,
+        inset 2px 2px 4px #1a141b;
+}
+
+body.is-private .app-title {
+    color: var(--color-primary);
+}
+
+body.is-private .history-item-title {
+    color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Base Layout
+   ========================================================================== */
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    width: 360px;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: background-color var(--transition-smooth), color var(--transition-fast);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   View System
+   ========================================================================== */
+.view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-surface);
+    /* Instead of border/glass, use a subtle bottom shadow for separation */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    min-height: 56px; /* slightly taller for clay breathing room */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.app-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text-main);
+    letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Main & Footer
+   ========================================================================== */
+.app-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: var(--color-bg);
+}
+
+/* Custom scrollbar */
+.app-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.app-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+    background: var(--color-surface);
+    border-radius: 6px;
+    box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), inset -1px -1px 2px rgba(0,0,0,0.2);
+}
+
+.app-main::-webkit-scrollbar-thumb:hover {
+    background: var(--color-surface-hover);
+}
+
+.app-footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-surface);
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Private Badge (Lock toggle)
+   ========================================================================== */
+.private-badge {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    padding: 0.3rem 0.6rem;
+    border-radius: 2rem;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all var(--transition-fast);
+    letter-spacing: 0.02em;
+}
+
+.private-badge:hover {
+    color: var(--color-primary-hover);
+}
+
+.private-badge:active {
+    box-shadow: var(--clay-shadow-inset-sm);
+}
+
+/* ==========================================================================
+   Icon Buttons & Tabs
+   ========================================================================== */
+.icon-btn {
+    background-color: var(--color-surface);
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+    color: var(--color-primary-hover);
+}
+
+.icon-btn:active {
+    box-shadow: var(--clay-shadow-inset-sm);
+}
+
+.tabs-bar {
+    display: flex;
+    background-color: var(--color-surface);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 9;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn:hover {
+    color: var(--color-text-main);
+    background-color: var(--color-surface-hover);
+}
+
+.tab-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   History View (Lists)
+   ========================================================================== */
+.history-list {
+    list-style: none;
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md); /* more gap for clay cards */
+}
+
+.history-item {
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--clay-shadow-outer);
+    border: none; /* remove glass borders */
+}
+
+.history-item:hover {
+    background-color: var(--color-surface-hover);
+    transform: translateY(-2px);
+}
+
+.history-item:active {
+    transform: translateY(0);
+    box-shadow: var(--clay-shadow-inset);
+}
+
+.history-item-title {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    margin-bottom: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item-preview {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Editor View
+   ========================================================================== */
+.note-editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.note-title-input {
+    background: transparent;
+    border: none;
+    /* Inset shadow bottom line replacement */
+    border-bottom: 2px solid var(--color-surface); 
+    color: var(--color-primary);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-md);
+    outline: none;
+    letter-spacing: -0.01em;
+    transition: border-color var(--transition-fast);
+}
+
+.note-title-input:focus {
+    border-bottom-color: var(--color-primary);
+}
+
+.note-title-input::placeholder {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.note-input {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--color-text-main);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    line-height: 1.7;
+}
+
+.note-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Buttons — Claymorphism
+   ========================================================================== */
+.btn {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    letter-spacing: 0.02em;
+    box-shadow: var(--clay-shadow-sm);
+}
+
+.btn:active {
+    box-shadow: var(--clay-shadow-inset-sm);
+    transform: translateY(1px);
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    /* For primary buttons, the shadow needs to adapt to its color slightly, 
+       but standard clay shadow often works if the background is dark enough. 
+       Let's stick to the subtle standard sm shadow or a slightly customized one */
+    box-shadow: 
+        -2px -2px 5px rgba(255,255,255,0.1),
+        2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+    box-shadow: 
+        inset -2px -2px 4px rgba(255,255,255,0.1),
+        inset 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.btn--secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+.btn--secondary:hover {
+    color: var(--color-text-main);
+    background-color: var(--color-surface-hover);
+}
+
+.btn--danger {
+    background-color: var(--color-surface);
+    color: var(--color-danger);
+}
+
+.btn--danger:hover {
+    color: #ff5555;
+}
+
+.status-indicator {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Auth Views & Containers
+   ========================================================================== */
+.auth-main {
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--clay-shadow-outer);
+}
+
+.auth-instructions {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: var(--spacing-xs);
+}
+
+.auth-input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none; /* No border, use inset shadow */
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    outline: none;
+    box-shadow: var(--clay-shadow-inset);
+    transition: box-shadow var(--transition-fast);
+}
+
+.auth-input:focus {
+    /* subtly glow or emphasize inset when focused */
+    box-shadow: var(--clay-shadow-inset), 0 0 0 1px var(--color-primary);
+}
+
+.auth-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.auth-error {
+    font-size: var(--font-size-xs);
+    color: var(--color-danger);
+    text-align: center;
+    min-height: 1rem;
+}
+
+/* Private variant for buttons inside auth */
+.btn--private {
+    width: 100%;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-xs);
+}
+
+/* Title colors when in private mode */
+.title--private {
+    color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Auth Text Link (faded bottom link)
+   ========================================================================== */
+.auth-text-link {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: color var(--transition-fast);
+    letter-spacing: 0.02em;
+    margin-top: var(--spacing-xs);
+}
+
+.auth-text-link:hover {
+    color: var(--color-text-main);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Invisible Master Key
+   ========================================================================== */
+.invisible-master {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: default;
+    z-index: 1000;
+}
+
+/* ==========================================================================
+   Modal Overlay
+   ========================================================================== */
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(12, 12, 15, 0.8); /* Darken bg slightly */
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+}
+
+.modal-content {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    box-shadow: var(--clay-shadow-outer);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+.folder-icon {
+    margin-right: var(--spacing-sm);
+    display: inline-flex;
+    align-items: center;
+    vertical-align: text-bottom;
+}

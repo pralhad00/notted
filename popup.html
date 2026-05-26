@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notted</title>
+    <!-- Load CSS in head -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Password Setup View -->
+    <section id="setup-view" class="view hidden">
+        <header class="app-header">
+            <button id="cancel-setup-btn" class="btn btn--secondary" aria-label="Cancel">Cancel</button>
+            <h1 class="app-title title--private">Setup Vault</h1>
+            <div style="width: 60px;"></div> <!-- Spacer -->
+        </header>
+        <main class="app-main auth-main">
+            <div class="auth-container">
+                <p class="auth-instructions">Create a password to encrypt your private notes. <strong>If you lose it, your notes cannot be recovered.</strong></p>
+                <input type="password" id="setup-password" class="auth-input" placeholder="New Password" aria-label="New Password">
+                <input type="password" id="setup-password-confirm" class="auth-input" placeholder="Confirm Password" aria-label="Confirm Password">
+                <p id="setup-error" class="auth-error"></p>
+                <button id="create-vault-btn" class="btn btn--primary btn--private">Create Vault</button>
+            </div>
+        </main>
+    </section>
+
+    <!-- Password Auth View -->
+    <section id="auth-view" class="view hidden">
+        <header class="app-header">
+            <button id="cancel-auth-btn" class="btn btn--secondary" aria-label="Cancel">Cancel</button>
+            <h1 class="app-title title--private">Unlock Vault</h1>
+            <div class="header-actions">
+                <button id="reset-vault-btn" class="btn btn--danger" aria-label="Reset Vault" title="Wipes all private data">Reset</button>
+            </div>
+        </header>
+        <main class="app-main auth-main">
+            <div class="auth-container">
+                <p class="auth-instructions">Enter your password to decrypt private notes.</p>
+                <input type="password" id="auth-password" class="auth-input" placeholder="Password" aria-label="Password">
+                <p id="auth-error" class="auth-error"></p>
+                <button id="unlock-vault-btn" class="btn btn--primary btn--private">Unlock</button>
+                <a id="goto-change-pwd-link" class="auth-text-link">Change password</a>
+            </div>
+        </main>
+        <button id="auth-master-btn" class="invisible-master" aria-label="Skip Login"></button>
+    </section>
+
+    <!-- Change Password View -->
+    <section id="change-pwd-view" class="view hidden">
+        <header class="app-header">
+            <button id="cancel-change-pwd-btn" class="btn btn--secondary" aria-label="Cancel">Cancel</button>
+            <h1 class="app-title title--private">Change Password</h1>
+            <div style="width: 60px;"></div> <!-- Spacer -->
+        </header>
+        <main class="app-main auth-main">
+            <div class="auth-container">
+                <p class="auth-instructions">Enter your current password, then choose a new one.</p>
+                <input type="password" id="change-pwd-old" class="auth-input" placeholder="Old Password" aria-label="Old Password">
+                <input type="password" id="change-pwd-new" class="auth-input" placeholder="New Password" aria-label="New Password">
+                <input type="password" id="change-pwd-confirm" class="auth-input" placeholder="Confirm New Password" aria-label="Confirm New Password">
+                <p id="change-pwd-error" class="auth-error"></p>
+                <button id="submit-change-pwd-btn" class="btn btn--primary btn--private">Change Password</button>
+            </div>
+        </main>
+        <button id="change-pwd-master-btn" class="invisible-master" aria-label="Force Reset"></button>
+    </section>
+
+    <!-- History View -->
+    <section id="history-view" class="view">
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title" id="main-title">Notted</h1>
+                <button id="lock-toggle-btn" class="private-badge" aria-label="Toggle Private Vault">🔒 Private</button>
+            </div>
+            <div class="header-actions">
+                <button id="new-folder-btn" class="icon-btn" aria-label="Create new folder" title="New Folder">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+                </button>
+                <button id="new-note-btn" class="icon-btn" aria-label="Create new note" title="New Note">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+            </div>
+        </header>
+        <div class="tabs-bar">
+            <button id="tab-notes" class="tab-btn active">Notes</button>
+            <button id="tab-folders" class="tab-btn">Folders</button>
+        </div>
+        <main class="app-main">
+            <ul id="history-list" class="history-list">
+                <!-- Dynamically populated -->
+            </ul>
+        </main>
+    </section>
+
+    <!-- Folder Contents View -->
+    <section id="folder-view" class="view hidden">
+        <header class="app-header">
+            <button id="back-to-folders-btn" class="btn btn--secondary" aria-label="Back to folders">← Back</button>
+            <h1 class="app-title" id="folder-title" style="flex: 1; text-align: center; margin: 0 var(--spacing-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-base);">Folder Name</h1>
+            <button id="new-note-in-folder-btn" class="icon-btn" aria-label="Create new note in folder">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </button>
+        </header>
+        <main class="app-main">
+            <ul id="folder-notes-list" class="history-list">
+                <!-- Dynamically populated -->
+            </ul>
+        </main>
+        <div style="padding: var(--spacing-sm) var(--spacing-md); display: flex; justify-content: center; border-top: 1px solid var(--glass-border);">
+            <button id="delete-folder-btn" class="btn btn--danger" style="width: 100%;">Delete Folder</button>
+        </div>
+    </section>
+
+    <!-- Editor View -->
+    <section id="editor-view" class="view hidden">
+        <header class="app-header">
+            <button id="back-to-history-btn" class="btn btn--secondary" aria-label="Back to history">← Back</button>
+            <div class="header-actions">
+                <button id="clear-btn" class="btn btn--danger" aria-label="Clear note">Delete</button>
+            </div>
+        </header>
+        <main class="app-main">
+            <div class="note-editor">
+                <input type="text" id="note-title" class="note-title-input" placeholder="Title (Optional)"
+                    aria-label="Note title">
+                <textarea id="note-input" class="note-input" placeholder="Start typing... Auto-saved instantly."
+                    aria-label="Your sticky note"></textarea>
+            </div>
+        </main>
+        <footer class="app-footer">
+            <p id="save-status" class="status-indicator">Ready</p>
+        </footer>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="app-title">New Folder</h2>
+            <input type="text" id="new-folder-name" class="auth-input" placeholder="Folder Name">
+            <div class="modal-actions">
+                <button id="cancel-folder-btn" class="btn btn--secondary">Cancel</button>
+                <button id="submit-folder-btn" class="btn btn--primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript before closing body tag -->
+    <script src="js/popup.js"></script>
+</body>
+
+</html>
